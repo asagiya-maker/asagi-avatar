@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10181e"><title>ASAGI / Mobile Face Prototype 04</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10181e"><title>ASAGI / Mobile Face Prototype 05</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10181e;color:#e5f0ef;font-family:system-ui,-apple-system,sans-serif;min-height:100svh;display:flex;justify-content:center}main{width:min(100%,460px);padding:max(22px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}header{display:flex;justify-content:space-between;align-items:center}h1{font-size:17px;margin:0;letter-spacing:.15em}small,.hint{color:#9fb2b5;font-size:12px;line-height:1.6}.stage{position:relative;background:#18262d;border:1px solid #2c424a;border-radius:22px;overflow:hidden;display:grid;place-items:center;min-height:200px}canvas{width:100%;height:auto;display:block}.status{font-size:13px;min-height:20px;color:#b8cfce;overflow-wrap:anywhere}.buttons{display:flex;gap:8px}button{appearance:none;border:1px solid #41565d;background:#24363e;color:#e8f7f4;font:600 14px system-ui;padding:13px 10px;border-radius:12px;flex:1;cursor:pointer;touch-action:manipulation}button.primary{background:#96e2d4;color:#132b2c;border-color:#96e2d4}button:disabled{opacity:.4;cursor:default}.controls{background:#18262d;border-radius:14px;padding:14px;display:grid;gap:12px}label{display:flex;justify-content:space-between;font-size:13px;align-items:center}input[type=range]{width:100%;accent-color:#96e2d4}video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}details{font-size:12px;color:#9fb2b5;line-height:1.7}summary{cursor:pointer}a{color:#96e2d4}body.faceonly main{max-width:none;justify-content:center;min-height:100svh;padding:8px}body.faceonly header,body.faceonly .controls,body.faceonly .buttons,body.faceonly .hint,body.faceonly details,body.faceonly .status{display:none}body.faceonly .stage{border:0;background:transparent}body.faceonly canvas{max-height:85svh;object-fit:contain}#exit{display:none;position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:3}body.faceonly #exit{display:block}
 
 .editor{background:#18262d;border:1px solid #31454c;border-radius:14px;padding:14px;color:#e5f0ef;font-size:14px}.editor>summary{font-weight:700;font-size:15px;color:#96e2d4}.editor h2{font-size:14px;margin:16px 0 8px;border-top:1px solid #31454c;padding-top:12px}.editor label{margin-top:8px}.editor input[type=range]{margin:2px 0 9px;min-height:28px}.editor select{width:100%;background:#10181e;color:#e5f0ef;border:1px solid #41565d;border-radius:8px;padding:9px;font-size:16px}.editor .twocol{display:grid;grid-template-columns:1fr 1fr;gap:8px}.editor p{margin:8px 0;color:#9fb2b5;font-size:12px}.editor .buttons{margin-top:12px;flex-wrap:wrap}.editor .buttons button{min-width:100px}.previewflag{position:absolute;left:9px;top:9px;background:#10181ee6;border-radius:8px;padding:5px 8px;color:#96e2d4;font-size:11px;pointer-events:none}.previewflag[hidden]{display:none}body.editing:not(.faceonly) .stage{position:sticky;top:0;z-index:2;min-height:0;box-shadow:0 4px 15px #0005}body.editing:not(.faceonly) .stage canvas{max-height:38svh;object-fit:contain}body.faceonly .editor,body.faceonly .previewflag{display:none}input,select{touch-action:manipulation}.editor output{font-variant-numeric:tabular-nums;color:#96e2d4}.editor .foot{min-height:1.6em;color:#96e2d4}
 </style></head>
-<body><main><header><h1>ASAGI / FACE</h1><small>PROTOTYPE 04 / EDITOR</small></header><div class="stage"><canvas id="avatar" width="480" height="480" aria-label="ウサギ型端末アバター"></canvas><span class="previewflag" id="previewflag" hidden></span><video id="camera" autoplay muted playsinline></video></div><div id="status" class="status" role="status" aria-live="polite">待機中 — カメラまたはデモを選択</div><div class="buttons"><button id="start" class="primary">カメラ開始</button><button id="demo">デモ</button><button id="stop" disabled>停止</button></div><div class="controls"><label for="gain">表情の強さ <span id="gainv">1.20</span></label><input id="gain" type="range" min="0.6" max="2" step="0.05" value="1.2"><label for="rate">認識頻度 <span id="ratev">15 fps</span></label><input id="rate" type="range" min="5" max="25" step="5" value="15"><button id="full">アバターのみ表示</button></div><details id="editor" class="editor"><summary>顔デザインエディター</summary><p>調整すると上のアバターにすぐ反映されます。プレビューではカメラなしで表情を確認できます。</p><label for="preview">表示する表情</label><select id="preview"><option value="auto">自動・顔認識</option><option value="neutral">通常顔</option><option value="smile">笑顔</option><option value="laugh">大笑い</option><option value="talk">口を開ける</option><option value="surprise">驚き</option><option value="half">ジト目</option><option value="closed">目閉じ</option><option value="winkL">左ウインク（画面左）</option><option value="winkR">右ウインク（画面右）</option><option value="sad">悲しい顔</option></select><p>「自動・顔認識」に戻すとカメラ・デモの動きに戻ります。</p><h2>通常顔の形</h2><div class="twocol"><div><label for="leftEye">左目</label><select id="leftEye"></select></div><div><label for="rightEye">右目</label><select id="rightEye"></select></div></div><label for="mouthShape">口の形</label><select id="mouthShape"></select><h2>笑顔の形</h2><div class="twocol"><div><label for="smileEye">目</label><select id="smileEye"></select></div><div><label for="smileMouth">口</label><select id="smileMouth"></select></div></div><h2>目の配置</h2><div id="eyeSliders"></div><h2>口の配置</h2><div id="mouthSliders"></div><h2>線・表情の反応</h2><div id="responseSliders"></div><div class="buttons"><button id="resetDesign" type="button">04初期値</button><button id="oldDesign" type="button">03風の顔</button><button id="copyDesign" type="button">設定をコピー</button></div><p class="foot" id="saveStatus" role="status"></p></details><p class="hint">外装は元のPSD素材です。顔映像はこのページ内で処理します。初回はモデルの取得に通信が必要です。</p><details><summary>動かない場合</summary>SafariでHTTPSのページを開き、カメラを許可してください。画面を前面にして使います。発熱や動きの遅さが気になる場合は認識頻度を下げてください。モデル取得には外部CDNへの通信が必要です。</details></main><button id="exit">操作画面に戻る</button>
+<body><main><header><h1>ASAGI / FACE</h1><small>PROTOTYPE 05 / SMOOTH</small></header><div class="stage"><canvas id="avatar" width="480" height="480" aria-label="ウサギ型端末アバター"></canvas><span class="previewflag" id="previewflag" hidden></span><video id="camera" autoplay muted playsinline></video></div><div id="status" class="status" role="status" aria-live="polite">待機中 — カメラまたはデモを選択</div><div class="buttons"><button id="start" class="primary">カメラ開始</button><button id="demo">デモ</button><button id="stop" disabled>停止</button></div><div class="controls"><label for="gain">表情の強さ <span id="gainv">1.20</span></label><input id="gain" type="range" min="0.6" max="2" step="0.05" value="1.2"><label for="rate">認識頻度 <span id="ratev">15 fps</span></label><input id="rate" type="range" min="5" max="25" step="5" value="15"><button id="full">アバターのみ表示</button></div><details id="editor" class="editor"><summary>顔デザインエディター</summary><p>調整すると上のアバターにすぐ反映されます。プレビューではカメラなしで表情を確認できます。</p><label for="preview">表示する表情</label><select id="preview"><option value="auto">自動・顔認識</option><option value="neutral">通常顔</option><option value="smile">笑顔</option><option value="laugh">大笑い</option><option value="talk">口を開ける</option><option value="surprise">驚き</option><option value="half">ジト目</option><option value="closed">目閉じ</option><option value="winkL">左ウインク（画面左）</option><option value="winkR">右ウインク（画面右）</option><option value="sad">悲しい顔</option></select><p>「自動・顔認識」に戻すとカメラ・デモの動きに戻ります。05では表情の競合を抑え、笑顔でも口パクの形を維持します。</p><h2>通常顔の形</h2><div class="twocol"><div><label for="leftEye">左目</label><select id="leftEye"></select></div><div><label for="rightEye">右目</label><select id="rightEye"></select></div></div><label for="mouthShape">口の形</label><select id="mouthShape"></select><h2>笑顔の形</h2><div class="twocol"><div><label for="smileEye">目</label><select id="smileEye"></select></div><div><label for="smileMouth">口</label><select id="smileMouth"></select></div></div><h2>目の配置</h2><div id="eyeSliders"></div><h2>口の配置</h2><div id="mouthSliders"></div><h2>線・表情の反応</h2><div id="responseSliders"></div><div class="buttons"><button id="resetDesign" type="button">初期値</button><button id="oldDesign" type="button">03風の顔</button><button id="copyDesign" type="button">設定をコピー</button></div><p class="foot" id="saveStatus" role="status"></p></details><p class="hint">外装は元のPSD素材です。顔映像はこのページ内で処理します。初回はモデルの取得に通信が必要です。</p><details><summary>動かない場合</summary>SafariでHTTPSのページを開き、カメラを許可してください。画面を前面にして使います。発熱や動きの遅さが気になる場合は認識頻度を下げてください。モデル取得には外部CDNへの通信が必要です。</details></main><button id="exit">操作画面に戻る</button>
 <script type="module">
 const $=id=>document.getElementById(id), canvas=$('avatar'), c=canvas.getContext('2d'), video=$('camera');
 const status=s=>{$('status').textContent=s};
@@ -19,7 +19,7 @@ const DEFAULTS=Object.freeze({leftEye:'round',rightEye:'round',mouthShape:'line'
 const STORE='asagi.avatar.design.v04';
 const eyeTypes={round:'丸目（○）',happy:'アーチ目（⌒）',closed:'横線目（－）',half:'ジト目',wide:'大きな丸目',dot:'点目（・）',angry:'怒り目'};
 const mouthTypes={line:'横線（＿）',o:'丸口（o）',omega:'ω口',w:'w口',triangle:'三角口（▽）',sad:'への字口',wave:'波形口'};
-const fields=[['eyeSliders','eyeSize','目の大きさ',5,19,1],['eyeSliders','eyeDistance','目の間隔',50,180,1],['eyeSliders','eyeX','目全体の左右位置',-35,35,1],['eyeSliders','eyeY','目の上下位置',30,105,1],['mouthSliders','mouthX','口の左右位置',90,210,1],['mouthSliders','mouthY','口の上下位置',80,147,1],['mouthSliders','mouthScale','口の倍率',.5,2,.1],['responseSliders','stroke','線の太さ',2,9,.5],['responseSliders','smileSensitivity','笑顔の感度',.5,2,.05],['responseSliders','transition','表情の滑らかさ（ms）',40,250,10]];
+const fields=[['eyeSliders','eyeSize','目の大きさ',5,19,1],['eyeSliders','eyeDistance','目の間隔',50,180,1],['eyeSliders','eyeX','目全体の左右位置',-35,35,1],['eyeSliders','eyeY','目の上下位置',30,105,1],['mouthSliders','mouthX','口の左右位置',90,210,1],['mouthSliders','mouthY','口の上下位置',80,147,1],['mouthSliders','mouthScale','口の倍率',.5,2,.1],['responseSliders','stroke','線の太さ',2,9,.5],['responseSliders','smileSensitivity','笑顔の感度',.5,2,.05],['responseSliders','transition','表情の反応時間（ms・目安）',40,250,10]];
 const selectTypes={leftEye:eyeTypes,rightEye:eyeTypes,mouthShape:mouthTypes,smileEye:eyeTypes,smileMouth:mouthTypes};
 let DESIGN={...DEFAULTS}, preview='auto', storageOK=true;
 try{const old=JSON.parse(localStorage.getItem(STORE)||'null');if(old){for(const [,key,,min,max] of fields){if(typeof old[key]==='number'&&Number.isFinite(old[key]))DESIGN[key]=clamp(old[key],min,max)}for(const [key,types] of Object.entries(selectTypes)){if(Object.hasOwn(types,old[key]))DESIGN[key]=old[key]}}}catch(e){storageOK=false}
@@ -33,34 +33,59 @@ const art=Object.fromEntries(Object.entries(assetUrls).map(([k,v])=>{const im=ne
 // All face geometry uses the 300 x 175 design preview coordinate system.
 const mix=(a,b,t)=>a+(b-a)*t;
 const ramp=(x,a,b)=>{const z=clamp((x-a)/(b-a));return z*z*(3-2*z)};
-// Each shape uses two cubic segments from left to right for each contour.
-// When contours coincide only one is drawn, enabling continuous morphs without crossfade ghosts.
-const path=(a,b)=>[a,b];
+// A shape consists of a main curve and an optional return curve. The latter
+// fades out when a closed outline opens; never morph it into a duplicate arch.
 const flat=(w=14,y=0)=>[-w,y,-w/2,y,-w/4,y,0,y,w/4,y,w/2,y,w,y];
-const oval=(rx,ry)=>path([-rx,0,-rx,-ry*.552,-rx*.552,-ry,0,-ry,rx*.552,-ry,rx,-ry*.552,rx,0],[-rx,0,-rx,ry*.552,-rx*.552,ry,0,ry,rx*.552,ry,rx,ry*.552,rx,0]);
-const single=a=>path(a,a);
-const arch=(h=13)=>single([-13,9,-13,9-h,-7,-h,0,-h,7,-h,13,9-h,13,9]);
-const half=()=>path(flat(16,-5),[-16,-5,-12,-5,-9,-5,-8,-5,-8,11,16,17,16,-5]);
-function shapeEye(k){switch(k){case 'happy':return arch();case 'closed':return single(flat(15));case 'half':return half();case 'wide':return oval(15,15);case 'dot':return oval(3.5,3.5);case 'angry':return path(flat(14,-5),[-14,-5,-12,7,-8,10,0,10,8,10,12,7,14,-5]);default:return oval(10,10)}}
-const morph=(a,b,t)=>a.map((v,i)=>v.map((x,j)=>mix(x,b[i][j],clamp(t))));
-function contour(a){line(()=>{c.moveTo(a[0],a[1]);c.bezierCurveTo(...a.slice(2,8));c.bezierCurveTo(...a.slice(8,14))},'#fff',DESIGN.stroke)}
-function drawShape(s){contour(s[0]);if(s[0].some((v,i)=>Math.abs(v-s[1][i])>.1))contour(s[1])}
-function smileAmount(v){return ramp(v*DESIGN.smileSensitivity,.12,.62)}
-function drawEye(x,p,side){
-  const blink=side<0?p.blinkL:p.blinkR,wide=side<0?p.wideL:p.wideR,smile=side<0?p.smileL:p.smileR,squint=side<0?p.squintL:p.squintR;
-  const happy=smileAmount(smile),close=ramp(blink,.08,.88),surprise=ramp(wide,.22,.72)*(1-happy),squash=ramp(Math.max(squint*.85,p.angry*.9),.18,.68)*(1-happy)*(1-surprise);
-  let sh=shapeEye(side<0?DESIGN.leftEye:DESIGN.rightEye);sh=morph(sh,shapeEye(DESIGN.smileEye),happy);sh=morph(sh,shapeEye('wide'),surprise);sh=morph(sh,shapeEye('half'),squash);sh=morph(sh,shapeEye('closed'),close);
-  c.save();c.translate(x+DESIGN.eyeX+p.gazeX*5,DESIGN.eyeY+p.gazeY*4-p.brow*3);c.scale(DESIGN.eyeSize/10,DESIGN.eyeSize/10);c.rotate(side*-p.angry*.12*(1-close));drawShape(sh);c.restore();
+const chord=a=>{const x=a[0],y=a[1],X=a[12],Y=a[13];return [x,y,...[1/6,1/3,1/2,2/3,5/6,1].flatMap(t=>[mix(x,X,t),mix(y,Y,t)])]};
+const shape=(top,bottom=null)=>({top,bottom:bottom||chord(top),closed:bottom?1:0});
+const oval=(rx,ry)=>shape([-rx,0,-rx,-ry*.552,-rx*.552,-ry,0,-ry,rx*.552,-ry,rx,-ry*.552,rx,0],[-rx,0,-rx,ry*.552,-rx*.552,ry,0,ry,rx*.552,ry,rx,ry*.552,rx,0]);
+const arch=(h=13)=>shape([-13,9,-13,9-h,-7,-h,0,-h,7,-h,13,9-h,13,9]);
+const half=()=>shape(flat(16,-5),[-16,-5,-12,-5,-9,-5,-8,-5,-8,11,16,17,16,-5]);
+function shapeEye(k){switch(k){case 'happy':return arch();case 'closed':return shape(flat(15));case 'half':return half();case 'wide':return oval(15,15);case 'dot':return oval(3.5,3.5);case 'angry':return shape(flat(14,-5),[-14,-5,-12,7,-8,10,0,10,8,10,12,7,14,-5]);default:return oval(10,10)}}
+const blendCurve=(a,b,t)=>a.map((x,i)=>mix(x,b[i],t));
+function morph(a,b,t){t=clamp(t);return {top:blendCurve(a.top,b.top,t),bottom:blendCurve(a.bottom,b.bottom,t),closed:mix(a.closed,b.closed,t)}}
+function contour(a,alpha=1){if(alpha<.015)return;c.save();c.globalAlpha*=alpha;line(()=>{c.moveTo(a[0],a[1]);c.bezierCurveTo(...a.slice(2,8));c.bezierCurveTo(...a.slice(8,14))},'#fff',DESIGN.stroke);c.restore()}
+function drawShape(s){contour(s.top);contour(s.bottom,ramp(s.closed,.03,.85))}
+// Shared expression controls prevent left/right smile disagreement and
+// competing wide/squint/smile transforms. Blinks remain independent.
+let smileOn=false,expression={smile:0,surprise:0,squint:0,sad:0};
+function updateExpression(p,dt){
+ const smile=clamp((p.smileL+p.smileR)*.5*DESIGN.smileSensitivity);
+ if(smileOn?smile<.105:smile>.19)smileOn=!smileOn;
+ const h=smileOn?ramp(smile,.105,.62):0;
+ const openEyes=(p.wideL+p.wideR)*.5, blink=Math.max(p.blinkL,p.blinkR);
+ const surprise=ramp(openEyes,.30,.82)*(1-h)*(1-ramp(blink,.1,.5));
+ const squint=ramp(Math.max((p.squintL+p.squintR)*.5,p.angry*.8),.33,.8)*(1-h)*(1-surprise)*(1-ramp(blink,.12,.5));
+ const goals={smile:h,surprise,squint,sad:ramp(p.frown,.25,.8)*(1-h)*(1-surprise)};
+ for(const k of Object.keys(expression)){const tau=DESIGN.transition*(goals[k]>expression[k]? .6:1);expression[k]+= (goals[k]-expression[k])*(1-Math.exp(-dt/tau))}
 }
-function mouthShape(k){switch(k){case 'o':return oval(6,7);case 'omega':return single([-16,-6,-13,4,-6,11,0,-3,6,11,13,4,16,-6]);case 'w':return single([-16,-9,-13,12,-6,13,0,-10,6,13,13,12,16,-9]);case 'triangle':return path(flat(11,-7),[-11,-7,-8,1,-4,13,0,13,4,13,8,1,11,-7]);case 'sad':return single([-13,6,-9,-4,-4,-5,0,-5,4,-5,9,-4,13,6]);case 'wave':return single([-14,0,-10,-9,-4,-9,0,0,4,9,10,9,14,0]);default:return single(flat(13))}}
+function drawEye(x,p,side){
+ const blink=side<0?p.blinkL:p.blinkR,close=ramp(blink,.06,.80);
+ let sh=shapeEye(side<0?DESIGN.leftEye:DESIGN.rightEye);
+ sh=morph(sh,shapeEye(DESIGN.smileEye),expression.smile);
+ sh=morph(sh,shapeEye('wide'),expression.surprise*(1-expression.smile));
+ sh=morph(sh,shapeEye('half'),expression.squint*(1-expression.smile));
+ // Blink compresses the current outline vertically rather than swapping shapes.
+ const blinkCurve=a=>a.map((v,i)=>i%2?v*(1-close):v);
+ sh={top:blinkCurve(sh.top),bottom:blinkCurve(sh.bottom),closed:sh.closed*(1-close)};
+ c.save();c.translate(x+DESIGN.eyeX+p.gazeX*2,DESIGN.eyeY+p.gazeY*1.5-p.brow*1.2);c.scale(DESIGN.eyeSize/10,DESIGN.eyeSize/10);drawShape(sh);c.restore();
+}
+function mouthShape(k){switch(k){case 'o':return oval(6,7);case 'omega':return shape([-16,-6,-13,4,-6,11,0,-3,6,11,13,4,16,-6]);case 'w':return shape([-16,-9,-13,12,-6,13,0,-10,6,13,13,12,16,-9]);case 'triangle':return shape(flat(11,-7),[-11,-7,-8,1,-4,13,0,13,4,13,8,1,11,-7]);case 'sad':return shape([-13,6,-9,-4,-4,-5,0,-5,4,-5,9,-4,13,6]);case 'wave':return shape([-14,0,-10,-9,-4,-9,0,0,4,9,10,9,14,0]);default:return shape(flat(13))}}
 function drawMouth(p){
- const smile=smileAmount((p.smileL+p.smileR)/2),jaw=ramp(p.jaw,.035,.75),pucker=ramp(p.pucker,.16,.8),sad=ramp(p.frown,.16,.75)*(1-smile);
- let sh=morph(mouthShape(DESIGN.mouthShape),mouthShape(DESIGN.smileMouth),smile);sh=morph(sh,mouthShape('sad'),sad);
- const open=oval(mix(13,10,jaw)+smile*4,2+jaw*13);sh=morph(sh,open,jaw*(1-smile*.25));sh=morph(sh,oval(5+2*jaw,6+5*jaw),pucker*.9);
+ const smile=expression.smile,jaw=ramp(p.jaw,.035,.75),pucker=ramp(p.pucker,.22,.8)*(1-smile)*(1-jaw*.65);
+ let sh=morph(mouthShape(DESIGN.mouthShape),mouthShape(DESIGN.smileMouth),smile);sh=morph(sh,mouthShape('sad'),expression.sad);
+ // Keep the smile's upper lip (omega/W) while the lower lip opens.
+ const open=oval(mix(13,10,jaw)+smile*3,2+jaw*13);
+ let top=blendCurve(open.top,sh.top,smile*.9);
+ const w=(top[12]-top[0])/2,y=(top[1]+top[13])/2;
+ const lower=[top[0],top[1],-w*.92,y+4+jaw*10,-w*.50,y+8+jaw*15,0,y+8+jaw*15,w*.50,y+8+jaw*15,w*.92,y+4+jaw*10,top[12],top[13]];
+ const bottom=blendCurve(open.bottom,lower,smile);bottom[0]=top[0];bottom[1]=top[1];bottom[12]=top[12];bottom[13]=top[13];
+ sh=morph(sh,shape(top,bottom),jaw);
+ sh=morph(sh,oval(5+2*jaw,6+5*jaw),pucker*.8);
  c.save();c.translate(DESIGN.mouthX,DESIGN.mouthY);c.scale(DESIGN.mouthScale,DESIGN.mouthScale);drawShape(sh);c.restore();
 }
 function draw(t){
-  c.clearRect(0,0,480,480);const p=preview==='auto'?current:{...neutral,...previews[preview]};
+  c.clearRect(0,0,480,480);const p=current;
   if(!art.screen.complete||!art.screen.naturalWidth||!art.outer.complete||!art.outer.naturalWidth)return;
   const scale=456/1450;
   c.save();c.translate((480-1431*scale)/2,12);c.scale(scale,scale);
@@ -74,9 +99,9 @@ function draw(t){
 }
 function readFace(result,t){const arr=result.faceBlendshapes?.[0]?.categories;if(!arr?.length){if(t-lastFace>300){target={...neutral};if(lastStatus!=='lost'){status('顔を探しています');lastStatus='lost'}}return}
 lastFace=t;if(lastStatus!=='ok'){status('顔認識中 — リアルタイム連動');lastStatus='ok'}const b=Object.fromEntries(arr.map(v=>[v.categoryName,v.score]));const val=k=>clamp((b[k]||0)*gain);target={blinkL:val('eyeBlinkRight'),blinkR:val('eyeBlinkLeft'),wideL:val('eyeWideRight'),wideR:val('eyeWideLeft'),squintL:val('eyeSquintRight'),squintR:val('eyeSquintLeft'),smileL:val('mouthSmileRight'),smileR:val('mouthSmileLeft'),frown:(val('mouthFrownLeft')+val('mouthFrownRight'))/2,jaw:val('jawOpen'),pucker:val('mouthPucker'),brow:Math.max(val('browInnerUp'),(val('browOuterUpLeft')+val('browOuterUpRight'))/2),angry:(val('browDownLeft')+val('browDownRight'))/2,gazeX:clamp(((b.eyeLookInRight||0)+(b.eyeLookOutLeft||0)-(b.eyeLookOutRight||0)-(b.eyeLookInLeft||0))*gain,-1,1),gazeY:clamp(((b.eyeLookDownLeft||0)+(b.eyeLookDownRight||0)-(b.eyeLookUpLeft||0)-(b.eyeLookUpRight||0))*gain,-1,1)};}
-function demo(t){const k=t/1000, smile=(Math.sin(k*1.6)+1)/2, blink=Math.max(0,1-Math.abs(k%4-2.5)*12);target={...neutral,smileL:smile,smileR:smile,blinkL:blink,blinkR:blink,jaw:(Math.sin(k*4)+1)*.24,brow:(Math.sin(k*1.1)+1)*.25,wideL:(1-smile)*.45,wideR:(1-smile)*.45,gazeX:Math.sin(k*.8)*.6};}
+function demo(t){const k=t/1000, phase=k%10, smile=ramp(phase,2,3.3)*(1-ramp(phase,7,8.4)), blink=Math.max(0,1-Math.abs(k%3.8-2.5)*10), talking=ramp(phase,4,4.5)*(1-ramp(phase,6.5,7));target={...neutral,smileL:smile*.85,smileR:smile*.85,blinkL:blink,blinkR:blink,jaw:talking*(Math.sin(k*8)+1)*.28,gazeX:Math.sin(k*.8)*.18};}
 function loop(t){requestAnimationFrame(loop);if(mode==='live'&&model&&video.readyState>=2&&t-lastDetect>=1000/rate&&video.currentTime!==lastVideo){lastDetect=t;lastVideo=video.currentTime;try{readFace(model.detectForVideo(video,t),t)}catch(e){console.error(e);stop('認識エラー：'+(e.message||e));}}else if(mode==='live'&&t-lastDetect>600){target={...neutral};if(lastStatus!=='stale'){status('カメラ映像の更新待ち');lastStatus='stale'}}else if(mode==='demo'){demo(t)}
-if(t-lastDraw<1000/30)return;const dt=Math.min(100,t-lastDraw||33);lastDraw=t;for(const k of Object.keys(current)){const speed=k.startsWith('blink')?48:k==='jaw'?65:DESIGN.transition;current[k]+=(target[k]-current[k])*(1-Math.exp(-dt/speed))}draw(t)}
+if(t-lastDraw<1000/30-2)return;const dt=Math.min(100,t-lastDraw||33);lastDraw=t;const goal=preview==='auto'?target:{...neutral,...previews[preview]};for(const k of Object.keys(current)){const rising=goal[k]>current[k];const speed=k.startsWith('blink')?(rising?22:42):k==='jaw'?(rising?40:55):k.startsWith('smile')?45:DESIGN.transition*.65;current[k]+=(goal[k]-current[k])*(1-Math.exp(-dt/speed))}updateExpression(current,dt);draw(t)}
 function buttons(){const busy=mode==='loading'||mode==='live';$('start').disabled=busy;$('demo').disabled=mode==='loading';$('stop').disabled=mode==='idle'}
 function stop(message='停止しました'){generation++;if(stream){stream.getTracks().forEach(tr=>tr.stop());stream=null}video.pause();video.srcObject=null;mode='idle';target={...neutral};buttons();status(message)}
 async function loadModel(){const ver='0.10.21',base=`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${ver}`;const {FaceLandmarker,FilesetResolver}=await import(base+'/vision_bundle.mjs');const files=await FilesetResolver.forVisionTasks(base+'/wasm');return FaceLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:'CPU'},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true,minFaceDetectionConfidence:.5,minFacePresenceConfidence:.5,minTrackingConfidence:.5})}
